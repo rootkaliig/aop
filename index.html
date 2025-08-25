@@ -1,0 +1,3089 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 عبق الشرق - قصر العود والعطور الملكية 🌟</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+            --secondary-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            --accent-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            --gold-gradient: linear-gradient(135deg, #ffd700 0%, #ffed4e 25%, #ff6b35 50%, #f7931e 75%, #ffd700 100%);
+            --royal-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            background: var(--primary-gradient);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* WELCOME SPLASH SCREEN */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--royal-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: welcomeGradient 3s ease infinite;
+        }
+
+        @keyframes welcomeGradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .welcome-content {
+            text-align: center;
+            color: white;
+            animation: welcomeFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes welcomeFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .welcome-logo {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+            animation: welcomePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes welcomePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .welcome-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.3);
+            border-top: 4px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        /* ENHANCED NAVIGATION */
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255,255,255,0.98);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+
+        .navbar-brand {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(255,215,0,0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(255,215,0,0.8)); }
+        }
+
+        /* ADVANCED HERO SECTION */
+        .hero-section {
+            min-height: 100vh;
+            background: var(--royal-gradient);
+            background-size: 400% 400%;
+            animation: heroGradient 20s ease infinite;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes heroGradient {
+            0%, 100% { background-position: 0% 50%; }
+            25% { background-position: 100% 50%; }
+            50% { background-position: 50% 100%; }
+            75% { background-position: 0% 100%; }
+        }
+
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+            animation: heroTitleFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes heroTitleFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            animation: heroSubtitleSlide 3s ease-in-out infinite;
+        }
+
+        @keyframes heroSubtitleSlide {
+            0%, 100% { transform: translateX(0px); }
+            50% { transform: translateX(10px); }
+        }
+
+        /* FLOATING ELEMENTS */
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            opacity: 0.7;
+            animation: floatOrb 8s ease-in-out infinite;
+        }
+
+        .floating-orb:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-orb:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .floating-orb:nth-child(3) {
+            width: 40px;
+            height: 40px;
+            bottom: 30%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        /* ADVANCED PRODUCT CARDS - تصغير حجم المنتجات أكثر */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+            padding: 1rem;
+        }
+
+        .product-card {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gold-gradient);
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gold-gradient);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            animation: badgePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* ADVANCED BUTTONS */
+        .btn-royal {
+            background: var(--royal-gradient);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: btnShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes btnShimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .btn-royal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-royal::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-royal:hover::before {
+            left: 100%;
+        }
+
+        /* RATING SYSTEM */
+        .rating-stars {
+            display: flex;
+            gap: 0.2rem;
+            margin: 1rem 0;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 1.2rem;
+            animation: starTwinkle 2s ease-in-out infinite;
+        }
+
+        .star:nth-child(1) { animation-delay: 0s; }
+        .star:nth-child(2) { animation-delay: 0.2s; }
+        .star:nth-child(3) { animation-delay: 0.4s; }
+        .star:nth-child(4) { animation-delay: 0.6s; }
+        .star:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes starTwinkle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* PRICE DISPLAY */
+        .price-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .current-price {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #888;
+            font-size: 1.2rem;
+        }
+
+        .discount-badge {
+            background: #ff4757;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            animation: discountPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes discountPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* PERSUASIVE FEATURES */
+        .persuasive-section {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 30px;
+            margin: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .trust-badge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            background: var(--accent-gradient);
+            border-radius: 20px;
+            min-width: 150px;
+            animation: trustFloat 3s ease-in-out infinite;
+        }
+
+        .trust-badge:nth-child(1) { animation-delay: 0s; }
+        .trust-badge:nth-child(2) { animation-delay: 0.5s; }
+        .trust-badge:nth-child(3) { animation-delay: 1s; }
+        .trust-badge:nth-child(4) { animation-delay: 1.5s; }
+
+        @keyframes trustFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .trust-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* TESTIMONIALS CAROUSEL */
+        .testimonials-carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: var(--secondary-gradient);
+            padding: 2rem;
+        }
+
+        .testimonial {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.9);
+            border-radius: 15px;
+            margin: 1rem;
+            animation: testimonialSlide 15s ease-in-out infinite;
+        }
+
+        @keyframes testimonialSlide {
+            0%, 20%, 100% { opacity: 1; transform: translateX(0); }
+            25%, 95% { opacity: 0; transform: translateX(100px); }
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .product-grid { grid-template-columns: 1fr; }
+            .trust-badges { flex-direction: column; align-items: center; }
+            .navbar-brand { font-size: 1.8rem; }
+        }
+
+        /* COUNTDOWN TIMER */
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .countdown-item {
+            background: var(--royal-gradient);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px;
+            text-align: center;
+            min-width: 80px;
+            animation: countdownPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes countdownPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* SOCIAL PROOF */
+        .social-proof {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 300px;
+            transform: translateX(-350px);
+            transition: transform 0.5s ease;
+            z-index: 1000;
+        }
+
+        .social-proof.show {
+            transform: translateX(0);
+        }
+
+        /* PROGRESS BAR */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--gold-gradient);
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* CART ENHANCEMENTS */
+        .cart-icon {
+            position: relative;
+            animation: cartBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes cartBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            animation: cartCountPulse 1s ease-in-out infinite;
+        }
+
+        @keyframes cartCountPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* URGENCY ELEMENTS */
+        .urgency-banner {
+            background: #ff4757;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            font-weight: bold;
+            animation: urgencyBlink 2s ease-in-out infinite;
+        }
+
+        @keyframes urgencyBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* ADVANCED MODALS */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 2rem;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            animation: modalSlideIn 0.5s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: scale(0.7) translateY(50px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        /* DEVICE TILT EFFECTS */
+        @media (hover: hover) {
+            .tilt-effect {
+                transition: transform 0.3s ease;
+            }
+            
+            .tilt-effect:hover {
+                transform: perspective(1000px) rotateX(5deg) rotateY(5deg);
+            }
+        }
+
+        /* LOADING ANIMATIONS */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* CATEGORY FILTERS */
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255,255,255,0.9);
+            border: 2px solid transparent;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .filter-btn.active {
+            background: var(--royal-gradient);
+            color: white;
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* SCROLL REVEAL ANIMATIONS */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script></head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+            <div class="welcome-logo">🌟 عبق الشرق 🌟</div>
+            <div class="welcome-subtitle">قصر العود والعطور الملكية</div>
+            <div class="welcome-loader"></div>
+        </div>
+    </div>
+
+    <!-- Urgency Banner -->
+    <div class="urgency-banner">
+        🔥 عرض محدود! خصم يصل إلى 50% على مختارات مميزة - ينتهي خلال 24 ساعة! 🔥
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="navbar-brand">🌟 عبق الشرق 🌟</div>
+                <div class="flex items-center gap-6">
+                    <button class="cart-icon" onclick="openCart()">
+                        <i class="fas fa-shopping-cart text-2xl"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+
+                    <button class="btn-royal" onclick="openWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        واتساب
+                    </button>
+                    <button class="btn-royal" onclick="toggleWishlist()">
+                        <i class="fas fa-heart"></i>
+                        المفضلة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="heroSection">
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="floating-orb"></div>
+        <div class="floating-orb"></div>
+        <div class="floating-orb"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">🌟 عبق الشرق 🌟</h1>
+            <p class="hero-subtitle">قصر العود والعطور الملكية</p>
+            <p class="text-xl mb-8 opacity-90">رحلة عبر عوالم العطور الفاخرة والعود الأصيل</p>
+            
+            <!-- Countdown Timer -->
+            <div class="countdown-timer">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">23</span>
+                    <span class="countdown-label">ساعة</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">59</span>
+                    <span class="countdown-label">دقيقة</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">45</span>
+                    <span class="countdown-label">ثانية</span>
+                </div>
+            </div>
+            
+            <button class="btn-royal" onclick="scrollToProducts()">
+                <i class="fas fa-crown"></i>
+                اكتشف كنوزنا الملكية
+            </button>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="persuasive-section reveal">
+        <h2 class="text-4xl font-bold text-center mb-8 bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+            لماذا يثق بنا أكثر من 50,000 عميل؟
+        </h2>
+        <div class="trust-badges">
+            <div class="trust-badge">
+                <div class="trust-icon">
+                    <i class="fas fa-certificate"></i>
+                </div>
+                <h3 class="font-bold text-lg">جودة مضمونة</h3>
+                <p class="text-sm text-gray-600">منتجات أصلية 100%</p>
+            </div>
+            <div class="trust-badge">
+                <div class="trust-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3 class="font-bold text-lg">شحن مجاني</h3>
+                <p class="text-sm text-gray-600">للطلبات فوق 200 ريال</p>
+            </div>
+            <div class="trust-badge">
+                <div class="trust-icon">
+                    <i class="fas fa-undo"></i>
+                </div>
+                <h3 class="font-bold text-lg">ضمان الاسترداد</h3>
+                <p class="text-sm text-gray-600">30 يوم بدون أسئلة</p>
+            </div>
+            <div class="trust-badge">
+                <div class="trust-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="font-bold text-lg">دعم 24/7</h3>
+                <p class="text-sm text-gray-600">خدمة عملاء مميزة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filters -->
+    <section class="reveal">
+        <div class="category-filter">
+            <button class="filter-btn active" onclick="filterProducts('all')">
+                <i class="fas fa-crown"></i> جميع المنتجات
+            </button>
+            <button class="filter-btn" onclick="filterProducts('عود طبيعي')">
+                <i class="fas fa-leaf"></i> عود طبيعي
+            </button>
+            <button class="filter-btn" onclick="filterProducts('أدهان')">
+                <i class="fas fa-tint"></i> أدهان فاخرة
+            </button>
+            <button class="filter-btn" onclick="filterProducts('منتجات طبيعية')">
+                <i class="fas fa-gem"></i> منتجات نادرة
+            </button>
+            <button class="filter-btn" onclick="filterProducts('زعفران')">
+                <i class="fas fa-seedling"></i> زعفران نقيل
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="productsSection" class="reveal">
+        <div class="container mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-12 text-white">
+                ✨ كنوزنا الملكية ✨
+            </h2>
+            <div class="product-grid" id="productGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="persuasive-section reveal">
+        <h2 class="text-4xl font-bold text-center mb-8">شهادات عملائنا الكرام</h2>
+        <div class="testimonials-carousel">
+            <div class="testimonial">
+                <div class="rating-stars">
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                    <span class="star">⭐</span>
+                </div>
+                <p class="text-lg mb-4">"منتجات استثنائية! العود الموروكي فاق كل توقعاتي. الثبات والرائحة لا يضاهيان!"</p>
+                <h4 class="font-bold">أحمد المالكي - الرياض</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Notification -->
+    <div class="social-proof" id="socialProof">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-check text-white"></i>
+            </div>
+            <div>
+                <p class="font-bold text-sm">محمد من جدة</p>
+                <p class="text-xs text-gray-600">اشترى للتو "عود موروكي فاخر"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section with Hidden Admin Button -->
+    <footer class="bg-gray-900 text-white py-8 mt-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">🌟 عبق الشرق 🌟</h3>
+                    <p class="text-gray-300 mb-4">قصر العود والعطور الملكية - رحلة عبر عوالم العطور الفاخرة والعود الأصيل</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="text-blue-400 hover:text-blue-300 text-2xl"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-pink-400 hover:text-pink-300 text-2xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-green-400 hover:text-green-300 text-2xl"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="text-blue-300 hover:text-blue-200 text-2xl"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">الرئيسية</a></li>
+                        <li><a href="#productsSection" class="text-gray-300 hover:text-white transition">المنتجات</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">من نحن</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">اتصل بنا</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition">سياسة الخصوصية</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">تواصل معنا</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-phone text-green-400"></i>
+                            <span class="text-gray-300">00966542068739</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-envelope text-blue-400"></i>
+                            <span class="text-gray-300">alhkr5415@gmail.com</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-red-400"></i>
+                            <span class="text-gray-300">المملكة العربية السعودية</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">© 2024 عبق الشرق. جميع الحقوق محفوظة.</p>
+                
+                <!-- زر التحكم المخفي والصغير في آخر الموقع -->
+                <div class="mt-4">
+                    <button onclick="showAdminLogin()" class="text-xs text-gray-600 hover:text-gray-400 transition-colors duration-300 opacity-50 hover:opacity-100" style="font-size: 10px; padding: 2px 6px;">
+                        إكمال
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content max-w-md">
+            <div class="text-center p-6">
+                <div class="mb-6">
+                    <i class="fas fa-lock text-6xl text-blue-500 mb-4"></i>
+                    <h3 class="text-2xl font-bold text-gray-800">تسجيل دخول آمن</h3>
+                    <p class="text-gray-600 mt-2">الوصول محدود لصاحب الموقع فقط</p>
+                </div>
+                
+                <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2 text-right">البريد الإلكتروني</label>
+                            <input type="email" id="adminEmail" required="" class="w-full p-3 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="أدخل البريد الإلكتروني">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2 text-right">كلمة المرور</label>
+                            <input type="password" id="adminPassword" required="" class="w-full p-3 border border-gray-300 rounded-lg text-base focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="أدخل كلمة المرور">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 space-y-3">
+                        <button type="submit" class="w-full btn-royal">
+                            <i class="fas fa-sign-in-alt"></i>
+                            دخول
+                        </button>
+                        <button type="button" onclick="closeAdminLogin()" class="w-full px-4 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400 transition">
+                            إلغاء
+                        </button>
+                    </div>
+                </form>
+                
+                <div id="loginError" class="mt-4 text-red-600 text-sm hidden"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">سلة مشترياتك الملكية</h3>
+                <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+            <div id="cartItems"></div>
+            <div id="cartTotal" class="mt-6 pt-6 border-t"></div>
+            <button class="btn-royal w-full mt-6" onclick="checkout()">
+                <i class="fas fa-crown"></i>
+                إتمام الطلب الملكي
+            </button>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content max-w-6xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                    <i class="fas fa-crown"></i> لوحة التحكم الإدارية
+                </h3>
+                <button onclick="closeAdminPanel()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-2xl"></i>
+                </button>
+            </div>
+
+            <!-- Admin Navigation -->
+            <div class="flex flex-wrap gap-4 mb-8">
+                <button onclick="showAdminSection('dashboard')" class="admin-nav-btn active" id="dashboard-btn">
+                    <i class="fas fa-chart-dashboard"></i> لوحة المعلومات
+                </button>
+                <button onclick="showAdminSection('products')" class="admin-nav-btn" id="products-btn">
+                    <i class="fas fa-box"></i> إدارة المنتجات
+                </button>
+                <button onclick="showAdminSection('orders')" class="admin-nav-btn" id="orders-btn">
+                    <i class="fas fa-shopping-cart"></i> الطلبات
+                </button>
+                <button onclick="showAdminSection('customers')" class="admin-nav-btn" id="customers-btn">
+                    <i class="fas fa-users"></i> العملاء
+                </button>
+                <button onclick="showAdminSection('analytics')" class="admin-nav-btn" id="analytics-btn">
+                    <i class="fas fa-chart-line"></i> التحليلات
+                </button>
+                <button onclick="showAdminSection('settings')" class="admin-nav-btn" id="settings-btn">
+                    <i class="fas fa-cog"></i> الإعدادات
+                </button>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="admin-dashboard" class="admin-section">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-blue-100">إجمالي المبيعات</p>
+                                <p class="text-3xl font-bold" id="totalSales">47,250 ريال</p>
+                            </div>
+                            <i class="fas fa-dollar-sign text-4xl text-blue-200"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-green-100">عدد الطلبات</p>
+                                <p class="text-3xl font-bold" id="totalOrders">156</p>
+                            </div>
+                            <i class="fas fa-shopping-cart text-4xl text-green-200"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-purple-100">العملاء</p>
+                                <p class="text-3xl font-bold" id="totalCustomers">89</p>
+                            </div>
+                            <i class="fas fa-users text-4xl text-purple-200"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-r from-orange-500 to-orange-600 text-white p-6 rounded-lg">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-orange-100">المنتجات</p>
+                                <p class="text-3xl font-bold" id="totalProducts">18</p>
+                            </div>
+                            <i class="fas fa-box text-4xl text-orange-200"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-bold mb-4">أفضل المنتجات مبيعاً</h4>
+                        <div class="space-y-3" id="topProducts">
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>موروكي اصقون إمبراطوري</span>
+                                <span class="font-bold text-green-600">32 مبيعة</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>دهن تراد إمبراطوري</span>
+                                <span class="font-bold text-green-600">28 مبيعة</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <span>عرق السواحل الأسطوري</span>
+                                <span class="font-bold text-green-600">15 مبيعة</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-xl font-bold mb-4">الطلبات الأخيرة</h4>
+                        <div class="space-y-3" id="recentOrders">
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <div>
+                                    <p class="font-semibold">أحمد المالكي</p>
+                                    <p class="text-sm text-gray-600">موروكي صفائح ملكية</p>
+                                </div>
+                                <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">مكتمل</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <div>
+                                    <p class="font-semibold">فاطمة النور</p>
+                                    <p class="text-sm text-gray-600">زعفران سوبر نقيل</p>
+                                </div>
+                                <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm">قيد الشحن</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
+                                <div>
+                                    <p class="font-semibold">محمد العلي</p>
+                                    <p class="text-sm text-gray-600">كمبودي فاخر عتيق</p>
+                                </div>
+                                <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">جديد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Management Section -->
+            <div id="admin-products" class="admin-section hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h4 class="text-2xl font-bold">إدارة المنتجات</h4>
+                    <button onclick="showAddProductForm()" class="btn-royal">
+                        <i class="fas fa-plus"></i> إضافة منتج جديد
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">المنتج</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الفئة</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">السعر</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الحالة</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200" id="productsTable">
+                                <!-- Products will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="admin-orders" class="admin-section hidden">
+                <h4 class="text-2xl font-bold mb-6">إدارة الطلبات</h4>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">رقم الطلب</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">العميل</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">المنتجات</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">المبلغ</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الحالة</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200" id="ordersTable">
+                                <tr>
+                                    <td class="px-6 py-4">#ORD-001</td>
+                                    <td class="px-6 py-4">أحمد المالكي</td>
+                                    <td class="px-6 py-4">موروكي صفائح ملكية</td>
+                                    <td class="px-6 py-4">520 ريال</td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm">مكتمل</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 ml-2">عرض</button>
+                                        <button class="text-green-600 hover:text-green-800">تحديث</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4">#ORD-002</td>
+                                    <td class="px-6 py-4">فاطمة النور</td>
+                                    <td class="px-6 py-4">زعفران سوبر نقيل</td>
+                                    <td class="px-6 py-4">650 ريال</td>
+                                    <td class="px-6 py-4">
+                                        <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm">قيد الشحن</span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <button class="text-blue-600 hover:text-blue-800 ml-2">عرض</button>
+                                        <button class="text-green-600 hover:text-green-800">تحديث</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Section -->
+            <div id="admin-customers" class="admin-section hidden">
+                <h4 class="text-2xl font-bold mb-6">إدارة العملاء</h4>
+                
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">الاسم</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">البريد الإلكتروني</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">عدد الطلبات</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">إجمالي المشتريات</th>
+                                    <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">تاريخ التسجيل</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 font-medium">أحمد المالكي</td>
+                                    <td class="px-6 py-4">ahmed@example.com</td>
+                                    <td class="px-6 py-4">5</td>
+                                    <td class="px-6 py-4">2,450 ريال</td>
+                                    <td class="px-6 py-4">2024-01-15</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 font-medium">فاطمة النور</td>
+                                    <td class="px-6 py-4">fatima@example.com</td>
+                                    <td class="px-6 py-4">3</td>
+                                    <td class="px-6 py-4">1,850 ريال</td>
+                                    <td class="px-6 py-4">2024-01-20</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="admin-analytics" class="admin-section hidden">
+                <h4 class="text-2xl font-bold mb-6">التحليلات والإحصائيات</h4>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h5 class="text-lg font-bold mb-4">المبيعات الشهرية</h5>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span>يناير 2024</span>
+                                <span class="font-bold">15,750 ريال</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>فبراير 2024</span>
+                                <span class="font-bold">18,900 ريال</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>مارس 2024</span>
+                                <span class="font-bold">12,600 ريال</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h5 class="text-lg font-bold mb-4">أداء الفئات</h5>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center">
+                                <span>عود طبيعي</span>
+                                <span class="font-bold text-green-600">65% من المبيعات</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>أدهان</span>
+                                <span class="font-bold text-blue-600">25% من المبيعات</span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span>منتجات طبيعية</span>
+                                <span class="font-bold text-purple-600">10% من المبيعات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="admin-settings" class="admin-section hidden">
+                <h4 class="text-2xl font-bold mb-6">إعدادات الموقع</h4>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h5 class="text-lg font-bold mb-4">إعدادات عامة</h5>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">اسم الموقع</label>
+                                <input type="text" value="عبق الشرق - قصر العود والعطور الملكية" class="w-full p-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">الشحن المجاني (بدءاً من)</label>
+                                <input type="number" value="500" class="w-full p-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">رسوم الشحن</label>
+                                <input type="number" value="50" class="w-full p-2 border rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h5 class="text-lg font-bold mb-4">معلومات التواصل</h5>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">رقم الهاتف</label>
+                                <input type="text" value="00966542068739" class="w-full p-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">البريد الإلكتروني</label>
+                                <input type="email" value="alhkr5415@gmail.com" class="w-full p-2 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">رابط واتساب</label>
+                                <input type="url" value="https://wa.me/966542068739" class="w-full p-2 border rounded-lg">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 text-center">
+                    <button class="btn-royal">
+                        <i class="fas fa-save"></i> حفظ الإعدادات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .admin-nav-btn {
+            background: rgba(255,255,255,0.9);
+            border: 2px solid transparent;
+            padding: 0.8rem 1.5rem;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #6b7280;
+        }
+
+        .admin-nav-btn.active {
+            background: var(--royal-gradient);
+            color: white;
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .admin-nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .admin-section {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <script>
+        // Products data - جميع المنتجات الـ 18
+        const products = [
+            // منتجات العود الطبيعي
+            {
+                id: 1,
+                name: "دقة هندي ملكي فاخر",
+                price: 150,
+                originalPrice: 180,
+                category: "عود طبيعي",
+                image: "https://pfst.cf2.poecdn.net/base/image/741f92cd176481f953e6b1dde1af16a862f76c92ded1a8a4ec7c358b6705bb67?w=431&h=500",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "دقة عود هندي طبيعي أصلي من أجود الغابات الهندية. تتميز بالثبات العالي والرائحة الأسطورية التي تدوم لساعات. مثالي للاستخدام الشخصي والمنزل والمكاتب والملابس. قطع مختارة بعناية فائقة.",
+                features: ["عود هندي أصلي", "ثبات 8 ساعات", "رائحة جميلة", "متعدد الاستخدامات"],
+                urgency: "متبقي 12 قطعة فقط!",
+                shipping: "شحن مجاني فوري"
+            },
+            {
+                id: 2,
+                name: "موروكي اصقون إمبراطوري",
+                price: 450,
+                originalPrice: 520,
+                category: "عود طبيعي",
+                image: "https://pfst.cf2.poecdn.net/base/image/3d72e38a779e8913e1a619694d9b78242b97c3bc3ac14b1f50e26f67110506c7?w=500&h=500",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "موروكي فاخر من غابات اصقون النادرة، عتيق لأكثر من 15 سنة وقل ما يوجد هذه الأيام بهذه الجودة والرائحة الاستثنائية. الكسر مختلفة الأحجام ما بين المباخر وأكبر من المباخر وقليل منها بحجم الميني. جميع الكسر مفروزة بعناية فائقة للاستخدام الشخصي والمناسبات الخاصة والإهداء الملكي.",
+                features: ["عتيق 15+ سنة", "غابات اصقون النادرة", "كسر مفروزة بعناية", "للمناسبات الملكية"],
+                urgency: "إنتاج محدود للغاية",
+                shipping: "شحن مؤمن مجاني"
+            },
+            {
+                id: 3,
+                name: "دقة فلبيني غابات ليتي",
+                price: 280,
+                originalPrice: 320,
+                category: "عود طبيعي",
+                image: "https://pfst.cf2.poecdn.net/base/image/5723245f7465373691b4575d9b28fb66ee7605457890fd4fc52c46e402b63b34?w=500&h=500",
+                rating: 5,
+                available: true,
+                bestselling: false,
+                description: "دقة العود الفلبيني الفاخر من غابات ليتي الأسطورية الغنية عن التعريف. يتميز بكثافة الدهن العالية وبنكهته الجميلة الفريدة (كمودي - سيلاني). رائحة استثنائية تأسر الحواس وثبات مذهل للاستخدام الشخصي الراقي.",
+                features: ["من غابات ليتي الأسطورية", "كثافة دهن عالية جداً", "نكهة كمودي سيلاني", "فلبيني فاخر أصلي"],
+                urgency: "مخزون محدود من الغابات",
+                shipping: "شحن مجاني"
+            },
+            {
+                id: 4,
+                name: "دقة موروكي اصقون",
+                price: 180,
+                originalPrice: 220,
+                category: "عود طبيعي",
+                image: "https://pfst.cf2.poecdn.net/base/image/6e9570f90d63172d2ed93df03815a2223fc9375ba7144abd7247a2a6d800f46f?w=1000&h=1000",
+                rating: 4,
+                available: true,
+                bestselling: true,
+                description: "دقة موروكي اصقون طبيعي، غالبية الكسر ذات جودة عالية ورائحة جميلة استثنائية. مثالي للاستخدام اليومي والمنزل مع ثبات ممتاز وفوحان قوي. خيار اقتصادي ممتاز بجودة عالية مضمونة.",
+                features: ["موروكي اصقون", "جودة عالية مضمونة", "للاستخدام اليومي", "رائحة جميلة"],
+                urgency: "الأكثر طلباً",
+                shipping: "شحن مجاني"
+            },
+            {
+                id: 5,
+                name: "موروكي كسر ميني فاخر",
+                price: 380,
+                originalPrice: 450,
+                category: "عود طبيعي",
+                image: "https://pfst.cf2.poecdn.net/base/image/4d79be1c0ca13cfb3e1792350153e36204f4ffd4e5a2914298302c1a4add5aa0?w=1000&h=1000",
+                rating: 5,
+                available: true,
+                bestselling: false,
+                description: "عود موروكي طبيعي دبل سوبر بنسبة 75% والباقي سوبر مرتفع، حجم ميني مختار من غابات اصقون وكينامي النادرة. جميع الكسر مفروزة بعناية فائقة وتتميز بجمال الرائحة الاستثنائية للاستخدام الشخصي والمناسبات الخاصة والإهداء الملكي.",
+                features: ["دبل سوبر 75%", "حجم ميني فاخر", "غابات اصقون وكينامي", "مفروز بعناية فائقة"],
+                urgency: "إنتاج محدود",
+                shipping: "شحن مؤمن"
+            },
+            {
+                id: 6,
+                name: "موروكي كسر مباخر إمبراطوري",
+                price: 350,
+                originalPrice: 420,
+                category: "عود طبيعي",
+                image: "https://pfst.cf2.poecdn.net/base/image/bfe4cac1d0e2eac5ea08df92d621cd5fd5586c437f6117fb097608274c5c4763?w=1000&h=1000",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "عود موروكي طبيعي دبل سوبر بنسبة 75% والباقي سوبر مرتفع، حجم مباخر مع نسبة قليلة حجم ميني من غابات اصقون وكينامي الأسطورية. جميع الكسر مفروزة بعناية فائقة وتتميز بجمال الرائحة للاستخدام الشخصي والمناسبات والإهداء.",
+                features: ["دبل سوبر 75%", "حجم مباخر", "غابات اصقون وكينامي", "مفروز بعناية"],
+                urgency: "الأكثر مبيعاً",
+                shipping: "شحن مجاني فوري"
+            },
+            {
+                id: 7,
+                name: "موروكي صفائح ملكية",
+                price: 520,
+                originalPrice: 650,
+                category: "عود طبيعي",
+                image: "https://pfst.cf2.poecdn.net/base/image/813da7ee119f07e463fe59389732f598f3232c2581214ed5ab1d9fcd29edbc36?w=749&h=1000",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "عود موروكي طبيعي فاخر، جميع القطع صفائح نقية وتعتبر هي الأجمل رائحة في العود الموروكي على الإطلاق. حجم مباخر وميني من غابات اصقون وكينامي الأسطورية. جميع الكسر مفروزة بعناية فائقة للاستخدام الشخصي والمناسبات الخاصة والإهداء الملكي.",
+                features: ["جميع القطع صفائح نقية", "الأجمل رائحة", "غابات اصقون وكينامي", "للمناسبات الملكية"],
+                urgency: "الأندر والأفخر",
+                shipping: "شحن مؤمن مجاني"
+            },
+            {
+                id: 8,
+                name: "سيلاني غابات ادم",
+                price: 320,
+                originalPrice: 380,
+                category: "عود طبيعي",
+                image: "https://pfst.cf2.poecdn.net/base/image/61beb3e60647762f870b5ef264491e11f3301c36b0f2e3cebf0be1c92b4bbf71?w=750&h=1000",
+                rating: 5,
+                available: true,
+                bestselling: false,
+                description: "عود سيلاني طبيعي دبل سوبر من غابات ادم الأسطورية. يتميز بالثبات العالي والرائحة الجميلة جداً (النكهة السيلانية القديمة الأصيلة). منتج نادر وفاخر للاستخدام الشخصي والمناسبات الخاصة والإهداء الملكي.",
+                features: ["سيلاني أصلي", "غابات ادم الأسطورية", "النكهة السيلانية القديمة", "ثبات عالي جداً"],
+                urgency: "نادر وفاخر",
+                shipping: "شحن مؤمن"
+            },
+            {
+                id: 9,
+                name: "رقائق تراد سبيشل",
+                price: 95,
+                originalPrice: 120,
+                category: "عود طبيعي",
+                image: "https://pfst.cf2.poecdn.net/base/image/87183afef8ff7bd63ec2cd2dc130788890b2f0a7ad1e9833fb62194de49012cd?w=750&h=1000",
+                rating: 4,
+                available: true,
+                bestselling: true,
+                description: "رقائق التراد السبيشل المنتقاة بعناية خاصة فائقة، تتميز بسوادها العالي ورائحتها الجميلة الاستثنائية. مثالية للاستخدام الشخصي والمنزل مع ثبات ممتاز وفوحان قوي. خيار اقتصادي بجودة عالية.",
+                features: ["رقائق سبيشل منتقاة", "سواد عالي", "منتقاة بعناية خاصة", "رائحة جميلة"],
+                urgency: "الأكثر طلباً",
+                shipping: "شحن مجاني"
+            },
+            
+            // منتجات الأدهان
+            {
+                id: 10,
+                name: "دهن تراد إمبراطوري",
+                price: 150,
+                originalPrice: 180,
+                category: "أدهان",
+                image: "https://pfst.cf2.poecdn.net/base/image/2dce8518fd27372c66369e89eb4ce8aab35af82d35c92d31d194811bacf88aa7?w=1000&h=1000",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "دهن عود تراد إمبراطوري جميل جداً وفاخر يتميز بالفوحان العالي والثبات الاستثنائي. تركيبة أصيلة من أجود أنواع التراد مع رائحة مميزة تأسر الحواس وتدوم لساعات طويلة.",
+                features: ["فوحان عالي جداً", "ثبات استثنائي", "تراد أصلي", "رائحة مميزة"],
+                urgency: "تركيبة محدودة",
+                shipping: "شحن مجاني"
+            },
+            {
+                id: 11,
+                name: "كمبودي خاص ملكي",
+                price: 220,
+                originalPrice: 280,
+                category: "أدهان",
+                image: "https://pfst.cf2.poecdn.net/base/image/792d9ab8bb364aa2f0f3eb443dd6d19533361a5f2cc69d8b9e2e3cd7bbff85d9?w=973&h=973",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "دهن كمبودي خاص ملكي جميل بنكهة مميزة استثنائية وفوحان عالي جداً وثبات يدوم طوال اليوم. تركيبة كمبودية أصيلة من أجود المصادر الآسيوية مع رائحة تأسر القلوب.",
+                features: ["كمبودي أصلي", "نكهة مميزة استثنائية", "فوحان عالي جداً", "ثبات طويل"],
+                urgency: "إنتاج محدود",
+                shipping: "شحن مجاني"
+            },
+            {
+                id: 12,
+                name: "دهن عود مكاسر الإمبراطوري",
+                price: 280,
+                originalPrice: 350,
+                category: "أدهان",
+                image: "https://pfst.cf2.poecdn.net/base/image/5ae457937aa92eafff9a51d760e81d731aee600ba68f8b66d5432758be38ebad?w=500&h=500",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "مزيج إمبراطوري فاخر بين دهن العود الكمبودي القديم والتراد والبراشين النادر، أنتج لنا رائحة مميزة استثنائية مع ثبات وفوحان لا يضاهى. تركيبة سرية ملكية حصرية لعشاق العطور الفاخرة.",
+                features: ["خليط إمبراطوري", "كمبودي قديم", "تراد وبراشين نادر", "رائحة استثنائية"],
+                urgency: "تركيبة سرية حصرية",
+                shipping: "شحن مؤمن مجاني"
+            },
+            {
+                id: 13,
+                name: "كمبودي فاخر عتيق",
+                price: 350,
+                originalPrice: 450,
+                category: "أدهان",
+                image: "https://pfst.cf2.poecdn.net/base/image/c977386b9fa98c3c858e4ae2ab57c06aefa30ee84523970823f880a35b518d88?w=500&h=500",
+                rating: 5,
+                available: true,
+                bestselling: false,
+                description: "دهن عود كمبودي قديم وثقيل فاخر يتميز بالثبات العالي والفوحان الاستثنائي مع رائحة جميلة جداً تأسر الحواس. تركيبة عتيقة نادرة من أجود المصادر الكمبودية القديمة.",
+                features: ["كمبودي قديم عتيق", "ثقيل الوزن", "ثبات عالي جداً", "رائحة جميلة جداً"],
+                urgency: "مخزون عتيق محدود",
+                shipping: "شحن مؤمن"
+            },
+            {
+                id: 14,
+                name: "مبسوس موروكي ملكي",
+                price: 180,
+                originalPrice: 220,
+                category: "مبسوس",
+                image: "https://pfst.cf2.poecdn.net/base/image/b3ca16c5efefa8d80853409d41f8b4fdfb52d5accfe862e50481a27ef11ea87a?w=499&h=499",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "منتج فاخر من عود موروكي طبيعي أصلي مُزج بأدهان خاصة فاخرة أضفت عليه رائحة مميزة استثنائية. يستخدم لتبخير المنزل والمكاتب. يُفضل استعمال المبخرة الكهربائية أو ترميد الجمر قبل وضعه.",
+                features: ["موروكي طبيعي أصلي", "أدهان خاصة فاخرة", "للتبخير المنزلي", "رائحة مميزة"],
+                urgency: "الأكثر طلباً للبيوت",
+                shipping: "شحن مجاني"
+            },
+            
+            // منتجات الزعفران
+            {
+                id: 15,
+                name: "زعفران سوبر نقيل إمبراطوري",
+                price: 650,
+                originalPrice: 800,
+                category: "زعفران",
+                image: "https://pfst.cf2.poecdn.net/base/image/6a9d9db8c970afac0102e622fbdb74dab53da3db2b311639fbe285378c8a4434?w=500&h=500",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "زعفران سوبر نقيل درجة إمبراطورية فاخرة من أجود المصادر العالمية. يتميز بالنكهة الغنية واللون الذهبي المميز والعطر الفواح. مثالي للضيافة الملكية والطبخ الفاخر والاستخدامات الطبية التقليدية.",
+                features: ["درجة إمبراطورية", "سوبر نقيل", "زعفران فاخر", "جودة عالمية"],
+                urgency: "محصول موسمي محدود",
+                shipping: "شحن مبرد مجاني"
+            },
+            
+            // منتجات طبيعية وروحانية
+            {
+                id: 16,
+                name: "لبان الذكر العمودي المقدس - 1غرام",
+                price: 3500,
+                originalPrice: 4000,
+                category: "منتجات طبيعية",
+                image: "https://pfst.cf2.poecdn.net/base/image/64ac8fbb5f18a48a238ef4b199f733411d7fc6da6e0d3b5002771e5632b20dd2?w=607&h=522",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "لبان الذكر العمودي الخارق الروحاني المقدس، تركيبة روحانية نادرة وتركيبة طبيعية مستخرجة من نبتة اللبان النادرة. من وظائفه إبطال الرصد على الكنوز والدفائن ويستخدم في فك السحر والموانع والعوارض والمربوط والمهزوز والأمراض النفسية. اللبان الخارق يحكم على كافة الطبائع والعناصر الروحانية بالحكمة الربانية. نادر جداً ومقدس.",
+                features: ["لبان الذكر الأصلي", "تركيبة روحانية مقدسة", "نادر جداً", "للاستخدامات الروحانية"],
+                urgency: "كمية محدودة جداً",
+                shipping: "شحن مؤمن خاص"
+            },
+            {
+                id: 17,
+                name: "عنبر الحوت خام بيور ملكي",
+                price: 2800,
+                originalPrice: 3200,
+                category: "منتجات طبيعية",
+                image: "https://pfst.cf2.poecdn.net/base/image/db7824adc180027654e21c5975a9333f722ff2ef71a9b381def801a3449b3af2?w=577&h=770",
+                rating: 5,
+                available: true,
+                bestselling: false,
+                description: "عنبر حوت طبيعي خام بيور من أجود أنواع العنبر في العالم. كنز نادر من أعماق المحيطات برائحة عبقة استثنائية تدوم لأيام. منتج حصري وفاخر للغاية، مثالي لعشاق العطور النادرة والمقتنيات الفاخرة.",
+                features: ["عنبر حوت طبيعي", "جودة عالمية", "نوعية فاخرة", "خام بيور"],
+                urgency: "نادر من أعماق البحار",
+                shipping: "شحن مؤمن فوري"
+            },
+            {
+                id: 18,
+                name: "عرق السواحل الأسطوري الأصلي",
+                price: 4800,
+                originalPrice: 5500,
+                category: "منتجات طبيعية",
+                image: "https://pfst.cf2.poecdn.net/base/image/640d77c88aeb7fb524dee2e5f5ccbd36b59d566482c9c189ed876c8b1bdc3605?w=225&h=225",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "عرق السواحل الأسطوري الأصلي النادر، يُطلق عليه اسم عرج السواحل، حجر أسطوري ينقسم لعدة أنواع رئيسية هي عرق السواحل الحيواني والجبلي والبحري. أُطلق اسم العرق عليه لأنه يشبه العروق من حيث الحجم والشكل فهو على شكل لولب رأسي. يشتمل الحجر على قدرات روحانية قوية وخصائص وفوائد أسطورية شفائية وعلاجية بالإضافة لقدرته على تحقيق الرغبات والسيطرة.",
+                features: ["حجر أسطوري", "قدرات روحانية قوية", "شفائي وعلاجي", "أصلي ونادر جداً"],
+                urgency: "قطعة واحدة متبقية!",
+                shipping: "شحن مؤمن خاص"
+            },
+            
+            // منتجات إضافية لإثراء التشكيلة
+            {
+                id: 19,
+                name: "عود برمي إمبراطوري نادر",
+                price: 420,
+                originalPrice: 500,
+                category: "عود طبيعي",
+                image: "https://pfst.cf2.poecdn.net/base/image/741f92cd176481f953e6b1dde1af16a862f76c92ded1a8a4ec7c358b6705bb67?w=431&h=500",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "عود برمي أصلي من الغابات البرمية النادرة، يتميز برائحته العبقة الفريدة وثباته الاستثنائي. قطع مختارة بعناية فائقة من أجود أشجار العود البرمية العتيقة.",
+                features: ["برمي أصلي نادر", "ثبات استثنائي", "رائحة عبقة فريدة", "قطع مختارة بعناية"],
+                urgency: "إنتاج محدود جداً",
+                shipping: "شحن مؤمن مجاني"
+            },
+            {
+                id: 20,
+                name: "دهن ورد طائفي ملكي",
+                price: 180,
+                originalPrice: 230,
+                category: "أدهان",
+                image: "https://pfst.cf2.poecdn.net/base/image/792d9ab8bb364aa2f0f3eb443dd6d19533361a5f2cc69d8b9e2e3cd7bbff85d9?w=973&h=973",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "دهن ورد طائفي أصلي من ورد الطائف الشهير، يتميز برائحة الورد الطبيعية الخلابة وثبات رائع. منتج فاخر للاستخدام الشخصي والمناسبات الخاصة.",
+                features: ["ورد طائفي أصلي", "رائحة طبيعية خلابة", "ثبات رائع", "للمناسبات الخاصة"],
+                urgency: "من موسم الورد الجديد",
+                shipping: "شحن مجاني"
+            },
+            {
+                id: 21,
+                name: "مسك الحرمين الأسود الفاخر",
+                price: 95,
+                originalPrice: 125,
+                category: "أدهان",
+                image: "https://pfst.cf2.poecdn.net/base/image/5ae457937aa92eafff9a51d760e81d731aee600ba68f8b66d5432758be38ebad?w=500&h=500",
+                rating: 4,
+                available: true,
+                bestselling: true,
+                description: "مسك الحرمين الأسود الفاخر بتركيبة خاصة تجمع بين أجود أنواع المسك. رائحة قوية وثبات عالي مع عبق شرقي أصيل يدوم لساعات طويلة.",
+                features: ["مسك أسود فاخر", "تركيبة خاصة", "عبق شرقي أصيل", "ثبات عالي"],
+                urgency: "الأكثر طلباً",
+                shipping: "شحن مجاني"
+            },
+            {
+                id: 22,
+                name: "عنبر أشهب خام طبيعي",
+                price: 1200,
+                originalPrice: 1500,
+                category: "منتجات طبيعية",
+                image: "https://pfst.cf2.poecdn.net/base/image/db7824adc180027654e21c5975a9333f722ff2ef71a9b381def801a3449b3af2?w=577&h=770",
+                rating: 5,
+                available: true,
+                bestselling: false,
+                description: "عنبر أشهب خام طبيعي من أندر أنواع العنبر، يتميز بلونه الأشهب المميز ورائحته العبقة النادرة. منتج استثنائي لعشاق النوادر والمقتنيات الفاخرة.",
+                features: ["عنبر أشهب نادر", "خام طبيعي", "رائحة عبقة نادرة", "للمقتنيات الفاخرة"],
+                urgency: "قطع محدودة",
+                shipping: "شحن مؤمن خاص"
+            },
+            {
+                id: 23,
+                name: "بخور اللبان العماني الأصلي",
+                price: 75,
+                originalPrice: 95,
+                category: "منتجات طبيعية",
+                image: "https://pfst.cf2.poecdn.net/base/image/64ac8fbb5f18a48a238ef4b199f733411d7fc6da6e0d3b5002771e5632b20dd2?w=607&h=522",
+                rating: 5,
+                available: true,
+                bestselling: true,
+                description: "بخور اللبان العماني الأصلي من جبال ظفار، يتميز برائحته الزكية الطبيعية وفوائده العلاجية المعروفة. مثالي للتبخير المنزلي والاسترخاء.",
+                features: ["لبان عماني أصلي", "من جبال ظفار", "رائحة زكية طبيعية", "فوائد علاجية"],
+                urgency: "من الموسم الجديد",
+                shipping: "شحن مجاني"
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Welcome screen
+            setTimeout(() => {
+                document.getElementById('welcomeScreen').style.display = 'none';
+                initializeWebsite();
+            }, 3000);
+        });
+
+        function initializeWebsite() {
+            displayProducts(products);
+            initParticles();
+            startCountdown();
+            setupScrollEffects();
+            setupSocialProof();
+            setupDeviceMotion();
+        }
+
+        // Particles initialization
+        function initParticles() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('heroParticles', {
+                    particles: {
+                        number: { value: 80, density: { enable: true, value_area: 800 } },
+                        color: { value: '#ffffff' },
+                        shape: { type: 'circle' },
+                        opacity: { value: 0.5, random: false },
+                        size: { value: 3, random: true },
+                        move: { enable: true, speed: 2, direction: 'none', random: false, straight: false, out_mode: 'out', bounce: false }
+                    },
+                    interactivity: {
+                        detect_on: 'canvas',
+                        events: { onhover: { enable: true, mode: 'repulse' }, onclick: { enable: true, mode: 'push' }, resize: true },
+                        modes: { repulse: { distance: 100, duration: 0.4 }, push: { particles_nb: 4 } }
+                    },
+                    retina_detect: true
+                });
+            }
+        }
+
+        // Display products with enhanced layout
+        function displayProducts(productsToShow) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+
+            productsToShow.forEach((product, index) => {
+                const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+                
+                const productCard = `
+                    <div class="product-card tilt-effect reveal" style="animation-delay: ${index * 0.1}s" onclick="openProductDetails(${product.id})">
+                        ${product.bestselling ? '<div class="product-badge">🔥 الأكثر مبيعاً</div>' : ''}
+                        ${discount > 0 ? `<div class="discount-badge" style="position: absolute; top: 1rem; left: 1rem;">-${discount}%</div>` : ''}
+                        
+                        <div class="relative overflow-hidden">
+                            <img src="${product.image}" alt="${product.name}" class="product-image">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 hover:opacity-100 transition-all duration-300">
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <p class="text-sm font-semibold">اضغط للتفاصيل</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-info">
+                            <h3 class="text-lg font-bold mb-2 text-gray-800">${product.name}</h3>
+                            
+                            <div class="rating-stars">
+                                ${'<span class="star">⭐</span>'.repeat(product.rating)}
+                                <span class="text-sm text-gray-600 mr-2">(${product.rating}.0)</span>
+                            </div>
+                            
+                            <div class="price-container">
+                                <span class="current-price">${product.price} ريال</span>
+                                ${product.originalPrice > product.price ? `<span class="old-price">${product.originalPrice} ريال</span>` : ''}
+                            </div>
+                            
+                            <button onclick="event.stopPropagation(); addToCart(${product.id})" class="btn-royal w-full mt-3">
+                                <i class="fas fa-cart-plus"></i>
+                                أضف للسلة
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += productCard;
+            });
+
+            // Trigger reveal animations
+            setTimeout(() => {
+                document.querySelectorAll('.reveal').forEach(el => {
+                    el.classList.add('revealed');
+                });
+            }, 100);
+        }
+
+        // Filter products
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+            
+            const filteredProducts = category === 'all' ? products : products.filter(p => p.category === category);
+            displayProducts(filteredProducts);
+        }
+
+        // Add to cart with animation
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product.available) {
+                showNotification('هذا المنتج غير متوفر حالياً', 'error');
+                return;
+            }
+            
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({...product, quantity: 1});
+            }
+            
+            updateCartDisplay();
+            showNotification(`تم إضافة ${product.name} إلى سلتك الملكية! 👑`, 'success');
+            
+            // Cart animation
+            const cartIcon = document.querySelector('.cart-icon');
+            cartIcon.style.animation = 'cartBounce 0.5s ease';
+            setTimeout(() => {
+                cartIcon.style.animation = 'cartBounce 2s ease-in-out infinite';
+            }, 500);
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        // Show notifications
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-6 z-50 p-4 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-red-500 text-white'
+            }`;
+            notification.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }, 3000);
+        }
+
+        // Cart modal functions
+        function openCart() {
+            const modal = document.getElementById('cartModal');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-12">
+                        <i class="fas fa-crown text-6xl text-gray-300 mb-4"></i>
+                        <h3 class="text-xl font-bold text-gray-500 mb-2">سلتك الملكية فارغة</h3>
+                        <p class="text-gray-400">اختر من كنوزنا الملكية لتبدأ رحلتك</p>
+                    </div>
+                `;
+                cartTotal.innerHTML = '';
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-lg mb-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-20 object-cover rounded-lg">
+                        <div class="flex-1">
+                            <h4 class="font-bold text-gray-800">${item.name}</h4>
+                            <p class="text-gray-600">${item.price} ريال × ${item.quantity}</p>
+                            <p class="font-bold text-purple-600">${item.price * item.quantity} ريال</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="w-8 h-8 bg-red-500 text-white rounded-full hover:bg-red-600 transition">-</button>
+                            <span class="font-bold">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="w-8 h-8 bg-green-500 text-white rounded-full hover:bg-green-600 transition">+</button>
+                            <button onclick="removeFromCart(${item.id})" class="text-red-500 hover:text-red-700 ml-2">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                const shipping = subtotal > 500 ? 0 : 50;
+                const total = subtotal + shipping;
+                
+                cartTotal.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-lg">
+                            <span>المجموع الفرعي:</span>
+                            <span class="font-bold">${subtotal} ريال</span>
+                        </div>
+                        <div class="flex justify-between text-lg">
+                            <span>الشحن:</span>
+                            <span class="font-bold ${shipping === 0 ? 'text-green-600' : ''}">${shipping === 0 ? 'مجاني 🎉' : shipping + ' ريال'}</span>
+                        </div>
+                        ${shipping > 0 ? '<p class="text-orange-600 text-sm">شحن مجاني للطلبات فوق 500 ريال</p>' : ''}
+                        <div class="flex justify-between text-2xl font-bold pt-3 border-t border-gray-300">
+                            <span>الإجمالي:</span>
+                            <span class="text-purple-600">${total} ريال</span>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            modal.classList.add('active');
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    updateCartDisplay();
+                    openCart();
+                }
+            }
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartDisplay();
+            openCart();
+            showNotification('تم حذف المنتج من السلة', 'success');
+        }
+
+        // Checkout function
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('السلة فارغة!', 'error');
+                return;
+            }
+            
+            // Here you would integrate with payment gateway
+            showNotification('جاري تحويلك إلى صفحة الدفع الآمن...', 'success');
+            
+            // Store cart data
+            try {
+                localStorage.setItem('cartData', JSON.stringify(cart));
+            } catch (e) {
+                // localStorage not available
+            }
+            
+            // Redirect to payment page after delay
+            setTimeout(() => {
+                window.open('https://rootkaliig.github.io/-Ksndjf/', '_self');
+            }, 2000);
+        }
+
+        // Countdown timer
+        function startCountdown() {
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+            
+            setInterval(() => {
+                const now = new Date().getTime();
+                const tomorrow = new Date(now + 24*60*60*1000).getTime();
+                const distance = tomorrow - now;
+                
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                hoursEl.textContent = hours.toString().padStart(2, '0');
+                minutesEl.textContent = minutes.toString().padStart(2, '0');
+                secondsEl.textContent = seconds.toString().padStart(2, '0');
+            }, 1000);
+        }
+
+        // Scroll effects
+        function setupScrollEffects() {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const navbar = document.getElementById('navbar');
+                const progressBar = document.getElementById('progressBar');
+                
+                // Navbar effect
+                if (scrolled > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+                
+                // Progress bar
+                const winHeight = window.innerHeight;
+                const docHeight = document.body.scrollHeight;
+                const scrollPercent = (scrolled / (docHeight - winHeight)) * 100;
+                progressBar.style.width = scrollPercent + '%';
+                
+                // Reveal animations
+                document.querySelectorAll('.reveal:not(.revealed)').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.8) {
+                        el.classList.add('revealed');
+                    }
+                });
+            });
+        }
+
+        // Social proof notifications
+        function setupSocialProof() {
+            const socialProof = document.getElementById('socialProof');
+            const names = ['أحمد', 'فاطمة', 'محمد', 'نورا', 'عبدالله', 'مريم'];
+            const cities = ['الرياض', 'جدة', 'الدمام', 'مكة', 'المدينة', 'الطائف'];
+            
+            setInterval(() => {
+                const randomName = names[Math.floor(Math.random() * names.length)];
+                const randomCity = cities[Math.floor(Math.random() * cities.length)];
+                const randomProduct = products[Math.floor(Math.random() * products.length)];
+                
+                socialProof.querySelector('p.font-bold').textContent = `${randomName} من ${randomCity}`;
+                socialProof.querySelector('p.text-xs').textContent = `اشترى للتو "${randomProduct.name}"`;
+                
+                socialProof.classList.add('show');
+                
+                setTimeout(() => {
+                    socialProof.classList.remove('show');
+                }, 4000);
+            }, 8000);
+        }
+
+        // Device motion effects
+        function setupDeviceMotion() {
+            if (window.DeviceMotionEvent) {
+                window.addEventListener('devicemotion', (event) => {
+                    const acceleration = event.accelerationIncludingGravity;
+                    if (acceleration) {
+                        const x = acceleration.x * 0.5;
+                        const y = acceleration.y * 0.5;
+                        
+                        document.querySelectorAll('.floating-orb').forEach((orb, index) => {
+                            orb.style.transform = `translate(${x * (index + 1)}px, ${y * (index + 1)}px)`;
+                        });
+                    }
+                });
+            }
+        }
+
+        // Utility functions
+        function scrollToProducts() {
+            document.getElementById('productsSection').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeCart();
+            }
+        });
+
+        // Touch gestures for mobile
+        let startY = 0;
+        document.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            const currentY = e.touches[0].clientY;
+            const diff = startY - currentY;
+            
+            if (Math.abs(diff) > 50) {
+                document.querySelectorAll('.floating-orb').forEach((orb, index) => {
+                    orb.style.transform = `translateY(${diff * 0.1 * (index + 1)}px)`;
+                });
+            }
+        });
+
+        // ADMIN PANEL FUNCTIONS
+        function openAdminPanel() {
+            document.getElementById('adminModal').classList.add('active');
+            showAdminSection('dashboard');
+            populateProductsTable();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminModal').classList.remove('active');
+        }
+
+        function showAdminSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(sec => {
+                sec.classList.add('hidden');
+            });
+            
+            // Remove active class from all nav buttons
+            document.querySelectorAll('.admin-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(`admin-${section}`).classList.remove('hidden');
+            document.getElementById(`${section}-btn`).classList.add('active');
+        }
+
+        function populateProductsTable() {
+            const tbody = document.getElementById('productsTable');
+            tbody.innerHTML = products.map(product => `
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4">
+                        <div class="flex items-center">
+                            <img src="${product.image}" alt="${product.name}" class="w-12 h-12 object-cover rounded-lg ml-3">
+                            <div>
+                                <p class="font-semibold text-gray-900">${product.name}</p>
+                                <p class="text-sm text-gray-500">ID: ${product.id}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm">${product.category}</span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div>
+                            <p class="font-bold text-green-600">${product.price} ريال</p>
+                            ${product.originalPrice > product.price ? `<p class="text-sm text-gray-500 line-through">${product.originalPrice} ريال</p>` : ''}
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="px-2 py-1 rounded text-sm ${product.available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}">
+                            ${product.available ? 'متوفر' : 'نفدت الكمية'}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4">
+                        <div class="flex gap-2">
+                            <button onclick="editProduct(${product.id})" class="text-blue-600 hover:text-blue-800 bg-blue-50 px-3 py-1 rounded">
+                                <i class="fas fa-edit"></i> تعديل
+                            </button>
+                            <button onclick="toggleProductAvailability(${product.id})" class="text-orange-600 hover:text-orange-800 bg-orange-50 px-3 py-1 rounded">
+                                <i class="fas fa-toggle-${product.available ? 'on' : 'off'}"></i> ${product.available ? 'إخفاء' : 'إظهار'}
+                            </button>
+                            <button onclick="deleteProduct(${product.id})" class="text-red-600 hover:text-red-800 bg-red-50 px-3 py-1 rounded">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            // Create edit modal
+            const editModal = document.createElement('div');
+            editModal.className = 'modal active';
+            editModal.innerHTML = `
+                <div class="modal-content max-w-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">تعديل المنتج</h3>
+                        <button onclick="closeEditModal()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="editProductForm" onsubmit="saveProductEdit(event, ${productId})">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">اسم المنتج</label>
+                                <input type="text" id="editName" value="${product.name}" class="w-full p-3 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">الفئة</label>
+                                <select id="editCategory" class="w-full p-3 border rounded-lg">
+                                    <option value="عود طبيعي" ${product.category === 'عود طبيعي' ? 'selected' : ''}>عود طبيعي</option>
+                                    <option value="أدهان" ${product.category === 'أدهان' ? 'selected' : ''}>أدهان</option>
+                                    <option value="مبسوس" ${product.category === 'مبسوس' ? 'selected' : ''}>مبسوس</option>
+                                    <option value="زعفران" ${product.category === 'زعفران' ? 'selected' : ''}>زعفران</option>
+                                    <option value="منتجات طبيعية" ${product.category === 'منتجات طبيعية' ? 'selected' : ''}>منتجات طبيعية</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">السعر الحالي</label>
+                                <input type="number" id="editPrice" value="${product.price}" class="w-full p-3 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">السعر الأصلي</label>
+                                <input type="number" id="editOriginalPrice" value="${product.originalPrice}" class="w-full p-3 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">التقييم</label>
+                                <select id="editRating" class="w-full p-3 border rounded-lg">
+                                    <option value="5" ${product.rating === 5 ? 'selected' : ''}>⭐⭐⭐⭐⭐</option>
+                                    <option value="4" ${product.rating === 4 ? 'selected' : ''}>⭐⭐⭐⭐</option>
+                                    <option value="3" ${product.rating === 3 ? 'selected' : ''}>⭐⭐⭐</option>
+                                    <option value="2" ${product.rating === 2 ? 'selected' : ''}>⭐⭐</option>
+                                    <option value="1" ${product.rating === 1 ? 'selected' : ''}>⭐</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">متوفر</label>
+                                <select id="editAvailable" class="w-full p-3 border rounded-lg">
+                                    <option value="true" ${product.available ? 'selected' : ''}>متوفر</option>
+                                    <option value="false" ${!product.available ? 'selected' : ''}>نفدت الكمية</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium mb-2">الوصف</label>
+                            <textarea id="editDescription" rows="4" class="w-full p-3 border rounded-lg">${product.description}</textarea>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium mb-2">رابط الصورة</label>
+                            <input type="url" id="editImage" value="${product.image}" class="w-full p-3 border rounded-lg">
+                        </div>
+                        
+                        <div class="flex justify-end gap-4 mt-8">
+                            <button type="button" onclick="closeEditModal()" class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                                إلغاء
+                            </button>
+                            <button type="submit" class="btn-royal">
+                                <i class="fas fa-save"></i> حفظ التعديلات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            document.body.appendChild(editModal);
+        }
+
+        function closeEditModal() {
+            const editModal = document.querySelector('.modal.active:last-child');
+            if (editModal) {
+                editModal.remove();
+            }
+        }
+
+        function saveProductEdit(event, productId) {
+            event.preventDefault();
+            
+            const productIndex = products.findIndex(p => p.id === productId);
+            if (productIndex === -1) return;
+            
+            // Update product data
+            products[productIndex] = {
+                ...products[productIndex],
+                name: document.getElementById('editName').value,
+                category: document.getElementById('editCategory').value,
+                price: parseInt(document.getElementById('editPrice').value),
+                originalPrice: parseInt(document.getElementById('editOriginalPrice').value),
+                rating: parseInt(document.getElementById('editRating').value),
+                available: document.getElementById('editAvailable').value === 'true',
+                description: document.getElementById('editDescription').value,
+                image: document.getElementById('editImage').value
+            };
+            
+            // Refresh displays
+            populateProductsTable();
+            displayProducts(currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter));
+            
+            closeEditModal();
+            showNotification('تم تحديث المنتج بنجاح', 'success');
+        }
+
+        function toggleProductAvailability(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product) {
+                product.available = !product.available;
+                populateProductsTable();
+                displayProducts(currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter));
+                showNotification(`تم ${product.available ? 'إظهار' : 'إخفاء'} المنتج`, 'success');
+            }
+        }
+
+        function deleteProduct(productId) {
+            // Create custom confirmation dialog
+            const confirmModal = document.createElement('div');
+            confirmModal.className = 'modal active';
+            confirmModal.innerHTML = `
+                <div class="modal-content max-w-md">
+                    <div class="text-center p-6">
+                        <i class="fas fa-exclamation-triangle text-6xl text-red-500 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-4">تأكيد الحذف</h3>
+                        <p class="text-gray-600 mb-6">هل أنت متأكد من حذف هذا المنتج؟ لا يمكن التراجع عن هذا الإجراء.</p>
+                        <div class="flex justify-center gap-4">
+                            <button onclick="cancelDelete()" class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                                إلغاء
+                            </button>
+                            <button onclick="confirmDelete(${productId})" class="px-6 py-3 bg-red-500 text-white rounded-lg hover:bg-red-600">
+                                حذف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(confirmModal);
+        }
+
+        function cancelDelete() {
+            const confirmModal = document.querySelector('.modal.active:last-child');
+            if (confirmModal) {
+                confirmModal.remove();
+            }
+        }
+
+        function confirmDelete(productId) {
+            const productIndex = products.findIndex(p => p.id === productId);
+            if (productIndex !== -1) {
+                products.splice(productIndex, 1);
+                populateProductsTable();
+                displayProducts(currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter));
+                showNotification('تم حذف المنتج بنجاح', 'success');
+            }
+            cancelDelete();
+        }
+
+        function showAddProductForm() {
+            // Create add product modal
+            const addModal = document.createElement('div');
+            addModal.className = 'modal active';
+            addModal.innerHTML = `
+                <div class="modal-content max-w-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">إضافة منتج جديد</h3>
+                        <button onclick="closeAddModal()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="addProductForm" onsubmit="saveNewProduct(event)">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">اسم المنتج</label>
+                                <input type="text" id="addName" required class="w-full p-3 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">الفئة</label>
+                                <select id="addCategory" required class="w-full p-3 border rounded-lg">
+                                    <option value="">اختر الفئة</option>
+                                    <option value="عود طبيعي">عود طبيعي</option>
+                                    <option value="أدهان">أدهان</option>
+                                    <option value="مبسوس">مبسوس</option>
+                                    <option value="زعفران">زعفران</option>
+                                    <option value="منتجات طبيعية">منتجات طبيعية</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">السعر الحالي</label>
+                                <input type="number" id="addPrice" required class="w-full p-3 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">السعر الأصلي</label>
+                                <input type="number" id="addOriginalPrice" required class="w-full p-3 border rounded-lg">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">التقييم</label>
+                                <select id="addRating" required class="w-full p-3 border rounded-lg">
+                                    <option value="5">⭐⭐⭐⭐⭐</option>
+                                    <option value="4">⭐⭐⭐⭐</option>
+                                    <option value="3">⭐⭐⭐</option>
+                                    <option value="2">⭐⭐</option>
+                                    <option value="1">⭐</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">متوفر</label>
+                                <select id="addAvailable" required class="w-full p-3 border rounded-lg">
+                                    <option value="true">متوفر</option>
+                                    <option value="false">نفدت الكمية</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium mb-2">الوصف</label>
+                            <textarea id="addDescription" rows="4" required class="w-full p-3 border rounded-lg"></textarea>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium mb-2">رابط الصورة</label>
+                            <input type="url" id="addImage" required class="w-full p-3 border rounded-lg">
+                        </div>
+                        
+                        <div class="flex justify-end gap-4 mt-8">
+                            <button type="button" onclick="closeAddModal()" class="px-6 py-3 bg-gray-300 text-gray-700 rounded-lg hover:bg-gray-400">
+                                إلغاء
+                            </button>
+                            <button type="submit" class="btn-royal">
+                                <i class="fas fa-plus"></i> إضافة المنتج
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            
+            document.body.appendChild(addModal);
+        }
+
+        function closeAddModal() {
+            const addModal = document.querySelector('.modal.active:last-child');
+            if (addModal) {
+                addModal.remove();
+            }
+        }
+
+        function saveNewProduct(event) {
+            event.preventDefault();
+            
+            // Create new product with auto-generated ID
+            const newId = Math.max(...products.map(p => p.id)) + 1;
+            const newProduct = {
+                id: newId,
+                name: document.getElementById('addName').value,
+                category: document.getElementById('addCategory').value,
+                price: parseInt(document.getElementById('addPrice').value),
+                originalPrice: parseInt(document.getElementById('addOriginalPrice').value),
+                rating: parseInt(document.getElementById('addRating').value),
+                available: document.getElementById('addAvailable').value === 'true',
+                description: document.getElementById('addDescription').value,
+                image: document.getElementById('addImage').value,
+                bestselling: false,
+                features: ["منتج جديد", "جودة عالية", "أصلي", "مضمون"],
+                urgency: "منتج جديد!",
+                shipping: "شحن مجاني"
+            };
+            
+            // Add to products array
+            products.push(newProduct);
+            
+            // Refresh displays
+            populateProductsTable();
+            displayProducts(currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter));
+            
+            closeAddModal();
+            showNotification('تم إضافة المنتج بنجاح', 'success');
+        }
+
+        // NEW FEATURES - المميزات الجديدة
+
+        // Product Details Modal - عرض تفاصيل المنتج كاملة
+        function openProductDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const discount = Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100);
+            
+            const detailsModal = document.createElement('div');
+            detailsModal.className = 'modal active';
+            detailsModal.innerHTML = `
+                <div class="modal-content max-w-4xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-3xl font-bold text-gray-800">${product.name}</h3>
+                        <button onclick="closeProductDetails()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- Product Image -->
+                        <div class="relative">
+                            <img src="${product.image}" alt="${product.name}" class="w-full h-96 object-cover rounded-lg">
+                            ${product.bestselling ? '<div class="absolute top-4 right-4 bg-gradient-to-r from-red-500 to-pink-500 text-white px-3 py-1 rounded-full text-sm font-bold">🔥 الأكثر مبيعاً</div>' : ''}
+                            ${discount > 0 ? `<div class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">-${discount}%</div>` : ''}
+                        </div>
+                        
+                        <!-- Product Details -->
+                        <div>
+                            <div class="rating-stars mb-4">
+                                ${'<span class="star text-2xl">⭐</span>'.repeat(product.rating)}
+                                <span class="text-lg text-gray-600 mr-3">(${product.rating}.0 من 5)</span>
+                            </div>
+                            
+                            <div class="price-container mb-6">
+                                <span class="text-4xl font-bold bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">${product.price} ريال</span>
+                                ${product.originalPrice > product.price ? `<span class="text-xl text-gray-500 line-through mr-4">${product.originalPrice} ريال</span>` : ''}
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-xl font-bold mb-3 text-gray-800">الوصف التفصيلي:</h4>
+                                <p class="text-gray-700 leading-relaxed text-lg">${product.description}</p>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <h4 class="text-xl font-bold mb-3 text-gray-800">المميزات الخاصة:</h4>
+                                <div class="grid grid-cols-2 gap-3">
+                                    ${product.features.map(feature => `
+                                        <div class="flex items-center bg-gradient-to-r from-blue-50 to-purple-50 p-3 rounded-lg">
+                                            <i class="fas fa-check-circle text-green-500 ml-2"></i>
+                                            <span class="text-gray-800 font-medium">${feature}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between mb-6 p-4 bg-gradient-to-r from-green-50 to-blue-50 rounded-lg">
+                                <div class="flex items-center">
+                                    <i class="fas fa-truck text-green-600 text-xl ml-2"></i>
+                                    <span class="text-green-700 font-semibold">${product.shipping}</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock text-orange-600 text-xl ml-2"></i>
+                                    <span class="text-orange-700 font-semibold">${product.urgency}</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-4">
+                                <button onclick="addToCart(${product.id}); closeProductDetails();" class="btn-royal flex-1">
+                                    <i class="fas fa-cart-plus"></i>
+                                    أضف إلى السلة
+                                </button>
+                                <button onclick="addToWishlist(${product.id})" class="px-6 py-3 bg-pink-500 text-white rounded-full hover:bg-pink-600 transition">
+                                    <i class="fas fa-heart"></i>
+                                </button>
+                                <button onclick="shareProduct(${product.id})" class="px-6 py-3 bg-blue-500 text-white rounded-full hover:bg-blue-600 transition">
+                                    <i class="fas fa-share-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(detailsModal);
+        }
+
+        function closeProductDetails() {
+            const detailsModal = document.querySelector('.modal.active:last-child');
+            if (detailsModal) {
+                detailsModal.remove();
+            }
+        }
+
+        // Admin Access Secret Key - مفتاح سري للدخول للإدارة
+        let adminKeyPresses = [];
+        document.addEventListener('keydown', (event) => {
+            adminKeyPresses.push(event.key);
+            if (adminKeyPresses.length > 10) {
+                adminKeyPresses.shift();
+            }
+            
+            // Secret key: "admin2024"
+            const secretKey = ['a', 'd', 'm', 'i', 'n', '2', '0', '2', '4'];
+            const recentKeys = adminKeyPresses.slice(-9);
+            
+            if (JSON.stringify(recentKeys) === JSON.stringify(secretKey)) {
+                document.getElementById('adminBtn').classList.remove('hidden');
+                showNotification('تم تفعيل وضع الإدارة! 🔑', 'success');
+                adminKeyPresses = [];
+            }
+        });
+
+        // Wishlist functionality - قائمة المفضلة
+        let wishlist = [];
+
+        function addToWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!wishlist.find(item => item.id === productId)) {
+                wishlist.push(product);
+                showNotification(`تم إضافة ${product.name} إلى المفضلة! ❤️`, 'success');
+            } else {
+                showNotification('المنتج موجود بالفعل في المفضلة', 'error');
+            }
+        }
+
+        function toggleWishlist() {
+            const wishlistModal = document.createElement('div');
+            wishlistModal.className = 'modal active';
+            wishlistModal.innerHTML = `
+                <div class="modal-content max-w-4xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">❤️ قائمة المفضلة</h3>
+                        <button onclick="closeWishlistModal()" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-times text-2xl"></i>
+                        </button>
+                    </div>
+                    
+                    ${wishlist.length === 0 ? 
+                        '<div class="text-center py-12"><i class="fas fa-heart text-6xl text-gray-300 mb-4"></i><h3 class="text-xl font-bold text-gray-500">قائمة المفضلة فارغة</h3></div>' :
+                        `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${wishlist.map(item => `
+                                <div class="bg-white p-4 rounded-lg shadow-lg">
+                                    <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-cover rounded-lg mb-4">
+                                    <h4 class="font-bold text-gray-800 mb-2">${item.name}</h4>
+                                    <p class="text-purple-600 font-bold text-xl mb-4">${item.price} ريال</p>
+                                    <div class="flex gap-2">
+                                        <button onclick="addToCart(${item.id})" class="flex-1 bg-green-500 text-white py-2 rounded hover:bg-green-600 transition">
+                                            <i class="fas fa-cart-plus"></i> أضف للسلة
+                                        </button>
+                                        <button onclick="removeFromWishlist(${item.id})" class="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 transition">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>`
+                    }
+                </div>
+            `;
+            
+            document.body.appendChild(wishlistModal);
+        }
+
+        function closeWishlistModal() {
+            const wishlistModal = document.querySelector('.modal.active:last-child');
+            if (wishlistModal) {
+                wishlistModal.remove();
+            }
+        }
+
+        function removeFromWishlist(productId) {
+            wishlist = wishlist.filter(item => item.id !== productId);
+            closeWishlistModal();
+            toggleWishlist();
+            showNotification('تم حذف المنتج من المفضلة', 'success');
+        }
+
+        // WhatsApp integration - تكامل واتساب
+        function openWhatsApp() {
+            const message = `مرحباً! أريد الاستفسار عن منتجاتكم في عبق الشرق 🌟`;
+            const phoneNumber = '966542068739';
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Share product functionality - مشاركة المنتج
+        function shareProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            const shareText = `اكتشف هذا المنتج الرائع: ${product.name} - ${product.price} ريال في عبق الشرق 🌟`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: product.name,
+                    text: shareText,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                navigator.clipboard.writeText(shareText).then(() => {
+                    showNotification('تم نسخ رابط المنتج! 📋', 'success');
+                });
+            }
+        }
+
+        // Search functionality - وظيفة البحث
+        function setupSearch() {
+            const searchInput = document.createElement('div');
+            searchInput.className = 'fixed top-20 left-6 z-50 hidden';
+            searchInput.id = 'searchContainer';
+            searchInput.innerHTML = `
+                <div class="bg-white p-4 rounded-lg shadow-lg backdrop-filter backdrop-blur-lg">
+                    <input type="text" id="searchInput" placeholder="ابحث عن المنتجات..." class="w-64 p-3 border rounded-lg text-base">
+                    <div id="searchResults" class="mt-4 max-h-64 overflow-y-auto"></div>
+                </div>
+            `;
+            document.body.appendChild(searchInput);
+
+            // Toggle search with Ctrl+F
+            document.addEventListener('keydown', (event) => {
+                if (event.ctrlKey && event.key === 'f') {
+                    event.preventDefault();
+                    toggleSearch();
+                }
+            });
+
+            document.getElementById('searchInput').addEventListener('input', (event) => {
+                const query = event.target.value.toLowerCase();
+                const results = products.filter(product => 
+                    product.name.toLowerCase().includes(query) || 
+                    product.description.toLowerCase().includes(query) ||
+                    product.category.toLowerCase().includes(query)
+                );
+                
+                displaySearchResults(results);
+            });
+        }
+
+        function toggleSearch() {
+            const searchContainer = document.getElementById('searchContainer');
+            if (searchContainer.classList.contains('hidden')) {
+                searchContainer.classList.remove('hidden');
+                document.getElementById('searchInput').focus();
+            } else {
+                searchContainer.classList.add('hidden');
+            }
+        }
+
+        function displaySearchResults(results) {
+            const resultsContainer = document.getElementById('searchResults');
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p class="text-gray-500">لا توجد نتائج</p>';
+                return;
+            }
+            
+            resultsContainer.innerHTML = results.slice(0, 5).map(product => `
+                <div class="flex items-center gap-3 p-2 hover:bg-gray-50 rounded cursor-pointer" onclick="openProductDetails(${product.id}); toggleSearch();">
+                    <img src="${product.image}" alt="${product.name}" class="w-12 h-12 object-cover rounded">
+                    <div>
+                        <h4 class="font-semibold text-sm">${product.name}</h4>
+                        <p class="text-purple-600 font-bold">${product.price} ريال</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize search on load
+        document.addEventListener('DOMContentLoaded', function() {
+            setupSearch();
+        });
+
+        // Enhanced animations for mobile devices
+        function setupEnhancedAnimations() {
+            // Parallax effect on scroll
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelectorAll('.floating-orb');
+                
+                parallax.forEach((element, index) => {
+                    const speed = 0.5 + (index * 0.1);
+                    element.style.transform = `translateY(${scrolled * speed}px)`;
+                });
+            });
+
+            // Intersection Observer for better performance
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Load enhanced animations
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEnhancedAnimations();
+        });
+
+        // Product comparison feature
+        let comparisonList = [];
+
+        function addToComparison(productId) {
+            const product = products.find(p => p.id === productId);
+            if (comparisonList.length < 3 && !comparisonList.find(p => p.id === productId)) {
+                comparisonList.push(product);
+                showNotification(`تم إضافة ${product.name} للمقارنة`, 'success');
+            } else if (comparisonList.length >= 3) {
+                showNotification('يمكنك مقارنة 3 منتجات كحد أقصى', 'error');
+            } else {
+                showNotification('المنتج موجود بالفعل في المقارنة', 'error');
+            }
+        }
+
+        // Notification system enhancement
+        function showAdvancedNotification(message, type = 'success', duration = 3000) {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-24 right-6 z-50 p-4 rounded-lg shadow-lg transform translate-x-full transition-all duration-500 max-w-sm ${
+                type === 'success' ? 'bg-gradient-to-r from-green-400 to-green-600 text-white' : 
+                type === 'error' ? 'bg-gradient-to-r from-red-400 to-red-600 text-white' :
+                'bg-gradient-to-r from-blue-400 to-blue-600 text-white'
+            }`;
+            
+            notification.innerHTML = `
+                <div class="flex items-center gap-3">
+                    <i class="fas ${
+                        type === 'success' ? 'fa-check-circle' : 
+                        type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'
+                    } text-xl"></i>
+                    <div>
+                        <p class="font-semibold">${message}</p>
+                        <div class="w-full bg-white bg-opacity-30 rounded-full h-1 mt-2">
+                            <div class="bg-white h-1 rounded-full notification-progress"></div>
+                        </div>
+                    </div>
+                    <button onclick="this.parentElement.parentElement.remove()" class="text-white hover:text-gray-200 ml-2">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Progress bar animation
+            const progressBar = notification.querySelector('.notification-progress');
+            progressBar.style.animation = `shrink ${duration}ms linear`;
+            
+            // Auto remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 500);
+            }, duration);
+        }
+
+        // ADMIN LOGIN SYSTEM - نظام تسجيل الدخول الآمن
+        const ADMIN_CREDENTIALS = {
+            email: 'kalimmmy@gmail.com',
+            password: 'kalikalikali'
+        };
+
+        function showAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('active');
+            document.getElementById('loginError').classList.add('hidden');
+            // Clear previous inputs
+            document.getElementById('adminEmail').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.remove('active');
+        }
+
+        function handleAdminLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            const errorDiv = document.getElementById('loginError');
+            
+            // Check credentials
+            if (email === ADMIN_CREDENTIALS.email && password === ADMIN_CREDENTIALS.password) {
+                // Successful login
+                showNotification('مرحباً بك في لوحة التحكم! 🔐', 'success');
+                closeAdminLogin();
+                setTimeout(() => {
+                    openAdminPanel();
+                }, 1000);
+            } else {
+                // Failed login
+                errorDiv.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة';
+                errorDiv.classList.remove('hidden');
+                
+                // Add shake animation
+                const form = document.getElementById('adminLoginForm');
+                form.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => {
+                    form.style.animation = '';
+                }, 500);
+            }
+        }
+
+        // Enhanced mobile responsiveness - تحسين الاستجابة للجوال
+        function setupMobileEnhancements() {
+            // Check if it's a mobile device
+            const isMobile = window.innerWidth <= 768;
+            
+            if (isMobile) {
+                // Reduce animations for better performance on mobile
+                document.querySelectorAll('.floating-orb').forEach(orb => {
+                    orb.style.animation = 'floatOrb 12s ease-in-out infinite';
+                });
+                
+                // Optimize touch interactions
+                document.addEventListener('touchstart', function(e) {
+                    // Add touch feedback
+                    if (e.target.classList.contains('btn-royal') || e.target.classList.contains('product-card')) {
+                        e.target.style.transform = 'scale(0.95)';
+                    }
+                });
+                
+                document.addEventListener('touchend', function(e) {
+                    // Remove touch feedback
+                    if (e.target.classList.contains('btn-royal') || e.target.classList.contains('product-card')) {
+                        setTimeout(() => {
+                            e.target.style.transform = '';
+                        }, 150);
+                    }
+                });
+            }
+        }
+
+        // Advanced search with voice recognition
+        function setupAdvancedSearch() {
+            if ('webkitSpeechRecognition' in window) {
+                const recognition = new webkitSpeechRecognition();
+                recognition.lang = 'ar-SA';
+                recognition.continuous = false;
+                recognition.interimResults = false;
+                
+                // Add voice search button
+                const searchContainer = document.getElementById('searchContainer');
+                if (searchContainer) {
+                    const voiceBtn = document.createElement('button');
+                    voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                    voiceBtn.className = 'absolute left-3 top-3 text-gray-500 hover:text-blue-500';
+                    voiceBtn.onclick = () => {
+                        recognition.start();
+                        voiceBtn.innerHTML = '<i class="fas fa-microphone text-red-500"></i>';
+                    };
+                    
+                    searchContainer.querySelector('div').style.position = 'relative';
+                    searchContainer.querySelector('div').appendChild(voiceBtn);
+                    
+                    recognition.onresult = (event) => {
+                        const transcript = event.results[0][0].transcript;
+                        document.getElementById('searchInput').value = transcript;
+                        // Trigger search
+                        const inputEvent = new Event('input');
+                        document.getElementById('searchInput').dispatchEvent(inputEvent);
+                        voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                    };
+                    
+                    recognition.onerror = () => {
+                        voiceBtn.innerHTML = '<i class="fas fa-microphone"></i>';
+                    };
+                }
+            }
+        }
+
+        // Auto-save cart to prevent data loss
+        function setupCartPersistence() {
+            // Save cart on every change
+            function saveCart() {
+                try {
+                    sessionStorage.setItem('tempCart', JSON.stringify(cart));
+                } catch (e) {
+                    // sessionStorage not available
+                }
+            }
+            
+            // Load cart on page load
+            function loadCart() {
+                try {
+                    const savedCart = sessionStorage.getItem('tempCart');
+                    if (savedCart) {
+                        cart = JSON.parse(savedCart);
+                        updateCartDisplay();
+                    }
+                } catch (e) {
+                    // sessionStorage not available
+                }
+            }
+            
+            // Override cart functions to include auto-save
+            const originalAddToCart = addToCart;
+            addToCart = function(...args) {
+                originalAddToCart.apply(this, args);
+                saveCart();
+            };
+            
+            const originalRemoveFromCart = removeFromCart;
+            removeFromCart = function(...args) {
+                originalRemoveFromCart.apply(this, args);
+                saveCart();
+            };
+            
+            const originalUpdateQuantity = updateQuantity;
+            updateQuantity = function(...args) {
+                originalUpdateQuantity.apply(this, args);
+                saveCart();
+            };
+            
+            // Load cart on initialization
+            loadCart();
+        }
+
+        // Add shake animation for login errors
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+            
+            @keyframes shrink {
+                from { width: 100%; }
+                to { width: 0%; }
+            }
+            
+            /* Enhanced mobile responsiveness */
+            @media (max-width: 480px) {
+                .product-grid {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 0.5rem;
+                    padding: 0.5rem;
+                }
+                
+                .product-card {
+                    border-radius: 15px;
+                }
+                
+                .product-info {
+                    padding: 1rem;
+                }
+                
+                .hero-title {
+                    font-size: 2rem;
+                }
+                
+                .hero-subtitle {
+                    font-size: 1rem;
+                }
+                
+                .navbar-brand {
+                    font-size: 1.5rem;
+                }
+                
+                .countdown-timer {
+                    gap: 0.5rem;
+                }
+                
+                .countdown-item {
+                    min-width: 60px;
+                    padding: 0.5rem;
+                }
+                
+                .trust-badges {
+                    gap: 1rem;
+                }
+                
+                .trust-badge {
+                    min-width: 120px;
+                    padding: 1rem;
+                }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+
+        // Initialize all enhancements
+        document.addEventListener('DOMContentLoaded', function() {
+            setupMobileEnhancements();
+            setupAdvancedSearch();
+            setupCartPersistence();
+        });
+    </script>
+
+
+</body></html>
